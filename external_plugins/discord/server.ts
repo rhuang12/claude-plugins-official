@@ -579,7 +579,7 @@ mcp.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: 'fetch_messages',
       description:
-        "Fetch recent messages from a Discord channel. Returns oldest-first with message IDs. Discord's search API isn't exposed to bots, so this is the only way to look back.",
+        "Fetch recent messages from a Discord channel. Returns oldest-first with message IDs. Discord's search API isn't exposed to bots, so this is the only way to look back. Pass `before` with the earliest message_id from a prior fetch to page further back.",
       inputSchema: {
         type: 'object',
         properties: {
@@ -587,6 +587,10 @@ mcp.setRequestHandler(ListToolsRequestSchema, async () => ({
           limit: {
             type: 'number',
             description: 'Max messages (default 20, Discord caps at 100).',
+          },
+          before: {
+            type: 'string',
+            description: 'Message ID cursor — fetch messages older than this ID. Use the earliest message_id from a prior fetch_messages call to walk backwards through history.',
           },
         },
         required: ['channel'],
@@ -654,7 +658,8 @@ mcp.setRequestHandler(CallToolRequestSchema, async req => {
       case 'fetch_messages': {
         const ch = await fetchAllowedChannel(args.channel as string)
         const limit = Math.min((args.limit as number) ?? 20, 100)
-        const msgs = await ch.messages.fetch({ limit })
+        const before = args.before as string | undefined
+        const msgs = await ch.messages.fetch({ limit, ...(before ? { before } : {}) })
         const me = client.user?.id
         const arr = [...msgs.values()].reverse()
         const out =
