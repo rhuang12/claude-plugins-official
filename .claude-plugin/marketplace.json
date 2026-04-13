@@ -1,10 +1,10 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-plugins-official",
-  "description": "Directory of popular Claude Code extensions including development tools, productivity plugins, and MCP integrations",
+  "name": "claude-plugins-rhuang",
+  "description": "Russell's fork of claude-plugins-official with local patches (discord fetch_messages before cursor). Tracks upstream.",
   "owner": {
-    "name": "Anthropic",
-    "email": "support@anthropic.com"
+    "name": "Russell Huang",
+    "email": "rhuang12@users.noreply.github.com"
   },
   "plugins": [
     {
