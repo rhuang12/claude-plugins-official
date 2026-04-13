@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-plugins-rhuang",
-  "description": "Russell's fork of claude-plugins-official with local patches (discord fetch_messages before cursor). Tracks upstream.",
+  "name": "rhuang-plugins",
+  "description": "Russell's fork of anthropics/claude-plugins-official with local patches (discord fetch_messages before cursor). Tracks upstream.",
   "owner": {
     "name": "Russell Huang",
     "email": "rhuang12@users.noreply.github.com"
